@@ -148,3 +148,8 @@ test_001() {
 	#check2   a     x          'a|b'   'test pipe'
 
 }
+
+test_002() {
+	check2   blabla-     '\''EOF'          '*[!_A-Za-z\\'"'"']*'   'test eof pattern'
+
+}
