@@ -153,3 +153,7 @@ test_002() {
 	check2   blabla-     '\''EOF'          '*[!_A-Za-z\\'"'"']*'   'test eof pattern'
 
 }
+
+test_003() {
+	check2 123321_123321 123321123321 '*[!0-9]*' 'test_003: digits only'
+}
