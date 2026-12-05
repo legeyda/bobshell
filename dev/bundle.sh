@@ -32,7 +32,7 @@ shelduck transform replace ▬ bobshell_bundle
 	#
 	_▬__buffer=
 	▬_printf '
-bobshell_event_listen shelduck_fetch_event %s_shelduck_fetch_event_listener
+bobshell_event_listen shelduck_fetch_event '"'"'%s_shelduck_fetch_event_listener "$@"'"'"'
 
 %s_shelduck_fetch_event_listener() {
 	case "$1" in' "$▬_cli__name" "$▬_cli__name"
