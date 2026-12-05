@@ -15,4 +15,5 @@ bobshell_str_join() {
 		bobshell_result_1="$bobshell_result_1$_bobshell_str_join__separator$1"
 		shift
 	done
+	unset _bobshell_str_join__separator
 }
