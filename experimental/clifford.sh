@@ -264,7 +264,7 @@ clf_block_param_end() {
 			clf_script_init unset "$_clf__var"
 		elif bobshell_isset _clf__var_default_value; then
 			bobshell_str_quote "$_clf__var_default_value"
-			clf_script_init "$_clf__var"'="$bobshell_result_1"'
+			clf_script_init "$_clf__var"="$bobshell_result_1"
 		else
 			clf_script_init unset "$_clf__var"
 		fi
@@ -339,7 +339,7 @@ clf_block_flag_end() {
 			clf_script_init unset "$_clf__var"
 		elif bobshell_isset _clf__var_default_value; then
 			bobshell_str_quote "$_clf__var_default_value"
-			clf_script_init "$_clf__var"'="$bobshell_result_1"'
+			clf_script_init "$_clf__var"="$bobshell_result_1"
 		else
 			clf_script_init "$_clf__var"'=false'
 		fi
