@@ -19,10 +19,15 @@ bobshell_entry_point() {
 	bobshell_script_dir=$(CDPATH= cd -- "$bobshell_script_dir" && pwd -P)
 
 	if [ -n "${shelduck_run_args:-}" ]; then
-		eval "main $shelduck_run_args"
-	else
-		main "$@"
+		eval "set -- $shelduck_run_args" # todo possible injection
 	fi
+
+	if [ -n "${shelduck_previous_base_url:-}" ]; then
+		shelduck_base_url="$shelduck_previous_base_url"
+	fi
+
+	main "$@"
+	exit $?
 }
 
 
