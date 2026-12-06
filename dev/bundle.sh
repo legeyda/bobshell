@@ -97,7 +97,6 @@ EOF
 	fi
 
 	# list files
-	reset
 	cd "$_▬__root$_▬_dir"
 	set -- *
 	cd "$_▬__cwd"

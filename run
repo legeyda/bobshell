@@ -66,55 +66,39 @@ run_test() {
 
 
 do_build() {
-
-
-
-	_do_build__list=$(find . -path '*/.*' -o -path '*/test_*.sh' -o -path "$BOBSHELL_BUILD_ROOT/*" -prune \
-			-o -name '*.sh' -printf "do_build_each_file '%P'\n" | sort)
-	mkdir -p "$BOBSHELL_BUILD_ROOT/release"
-	eval "$_do_build__list" > "$BOBSHELL_BUILD_ROOT/release/bobshell.sh"
-	unset _do_build__list
-	bobshell_dev_artifacts="$BOBSHELL_BUILD_ROOT/release/bobshell.sh"
-}
-
-do_build_each_file() {
-	printf '\n\n\n\n\n\n# %s\n' "$*"
-	printf 'bobshell_bundle_value=$(cat <<\BOBSHELL_BUNDLE_EOF\n'
-	cat "$@"
-	printf '\nBOBSHELL_BUNDLE_EOF\n'
-	printf ')\n'
-	do_build_each_file_printf "heads/main" "$*" # branch not available
-	if bobshell_isset bobshell_dev_tag; then
-		do_build_each_file_printf "tags/$bobshell_dev_tag" "$*"
-	fi
-}
-
-do_build_each_file_printf() {
-	printf "bobshell_cache_put shelduck_cached_fetch_url/https://raw.githubusercontent.com/legeyda/bobshell/refs/%s/%s\n" "$@"
-}
-
-
-run_debug() {
 	bobshell_bundle \
 		--name=bobshell \
 		--url=https://raw.githubusercontent.com/legeyda/bobshell/refs/heads/main/ \
 		--url=https://raw.githubusercontent.com/legeyda/bobshell/refs/tags/v0.1.0/ \
 		--ignore=/run \
 		--ignore='test_*' \
-		--ignore=/target \
-
-
-
+		--ignore=/target
 
 	bobshell_result_assert
-	printf %s "$bobshell_result_2"
+	printf %s "$bobshell_result_2" > "$BOBSHELL_BUILD_ROOT/bobshell.sh"
+	bobshell_dev_artifacts="$BOBSHELL_BUILD_ROOT/bobshell.sh"
 }
 
 
+run_install() {
+	do_build
 
+	if [ -n "${SHELDUCK_DATA_DIR:-}" ]; then
+		install_dir="$SHELDUCK_DATA_DIR"/plugins
+	elif [ -n "${SHELDUCK_HOME:-}" ]; then
+		install_dir="$SHELDUCK_HOME"/plugins
+	elif [ -n "${XDG_DATA_HOME:-}" ]; then
+		install_dir="$XDG_DATA_HOME"/shelduck/plugins
+	elif [ 0 -eq "$_shelduck_uid" ]; then
+		install_dir=/opt/shelduck/plugins
+	else
+		install_dir="$HOME"/.local/share/shelduck/plugins
+	fi
 
-
-
+	mkdir -p "$install_dir"
+	rm -f "$install_dir"/bobshell.sh
+	cp "$BOBSHELL_BUILD_ROOT/bobshell.sh" "$install_dir"
+}
 
 
 
