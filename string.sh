@@ -5,6 +5,7 @@ shelduck import base.sh
 shelduck import ./regex/match.sh
 shelduck import ./str/replace.sh
 shelduck import ./str/quote.sh
+shelduck import ./str/upper.sh
 
 
 # use: bobshell_starts_with hello he && echo "$rest" # prints llo
@@ -227,7 +228,9 @@ bobshell_strip() {
 }
 
 bobshell_upper_case() {
-	printf %s "$*" | awk 'BEGIN { getline; print toupper($0) }'
+	bobshell_str_upper "$*"
+	bobshell_result_assert
+	printf %s "$bobshell_result_2"
 }
 
 bobshell_lower_case() {

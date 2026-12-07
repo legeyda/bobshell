@@ -169,3 +169,8 @@ test_newline() {
 	assert_equals "$bobshell_newline" '
 '
 }
+
+test_upper_case() {
+	x=$(bobshell_upper_case abc)
+	assert_equals ABC "$x"
+}
