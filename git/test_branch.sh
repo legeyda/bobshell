@@ -7,16 +7,18 @@ shelduck import ../result/check.sh
 shelduck import ../assert.sh
 
 
-
-test_dev_branch() {
+test_no_repo() {
+	# temp dir
 	cd "$(mktemp -d)"
-	bobshell_dev_branch
-	assert_error bobshell_result_check
 
+	bobshell_git_branch
+	assert_error bobshell_result_check
+}
+
+test_1() {
 	prepare_repo
-	bobshell_dev_branch
-	assert_ok bobshell_result_check value
-	assert_equals main "$value"
+	bobshell_git_branch
+	assert_result_equals true main
 }
 
 
@@ -37,6 +39,5 @@ prepare_repo() {
 	printf %s hello > file.txt
 	git add file.txt
 	git commit --message=initial-commit
-	
-}
 
+}
