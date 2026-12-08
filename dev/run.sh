@@ -10,8 +10,8 @@ bobshell_dev_run_start_listener() {
 	if bobshell_result_check bobshell_dev_release_version; then
 		bobshell_dev_version="$bobshell_dev_release_version"
 	else
-		bobshell_dev_version --allow-snapshot
-		bobshell_result_check bobshell_dev_version
+		bobshell_dev_version --allow-snapshot --allow-dirty
+		bobshell_result_assert bobshell_dev_version
 	fi
 }
 
@@ -29,7 +29,7 @@ do_deploy() {
 
 do_release() {
 	gh release create --title "Release v$bobshell_dev_release_version" \
-			--generate-notes --verify-tag \
+			--generate-notes --verify-tag --fail-on-no-commits \
 			"v$bobshell_dev_release_version" $bobshell_dev_artifacts
 }
 

@@ -15,20 +15,30 @@ init_shelduck
 
 shelduck import ./string.sh
 shelduck import ./run.sh
-shelduck import ./dev/tag.sh
-shelduck import ./dev/branch.sh
-shelduck import ./dev/run.sh
 shelduck import ./dev/bundle.sh
+
+shelduck import ./git/branch.sh
+shelduck import ./git/tags.sh
 
 
 
 on_start() {
 
-	bobshell_dev_branch
-	bobshell_result_check bobshell_dev_branch
+	bobshell_git_branch
+	bobshell_result_check bobshell_dev_branch || true
 
-	bobshell_dev_tag
-	bobshell_result_check bobshell_dev_tag || true
+	bobshell_git_tags
+	unset bobshell_dev_tag
+	bobshell_dev_tags=
+	if bobshell_result_check; then
+		if [ "$bobshell_result_size" -ge 2 ]; then
+			bobshell_dev_tag="$bobshell_result_2"
+			bobshell_result_shift 2
+			bobshell_dev_tags=$(bobshell_result_apply printf ' %s')
+			bobshell_dev_tags="$bobshell_dev_tag$bobshell_dev_tags"
+		fi
+	fi
+
 
 	: "${BOBSHELL_BUILD_ROOT:=./target}"
 	mkdir -p "$BOBSHELL_BUILD_ROOT"

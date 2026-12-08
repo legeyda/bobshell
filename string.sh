@@ -227,6 +227,7 @@ bobshell_strip() {
 	bobshell_strip_right "$bobshell_strip_value"
 }
 
+# deprecated: use bobshell_str_upper
 bobshell_upper_case() {
 	bobshell_str_upper "$*"
 	bobshell_result_assert
