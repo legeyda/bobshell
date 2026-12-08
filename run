@@ -15,6 +15,7 @@ init_shelduck
 
 shelduck import ./string.sh
 shelduck import ./run.sh
+shelduck import ./dev/run.sh
 shelduck import ./dev/bundle.sh
 
 shelduck import ./git/branch.sh

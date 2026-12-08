@@ -3,7 +3,6 @@
 shelduck import ../base.sh
 shelduck import ../run.sh
 shelduck import ./version.sh
-shelduck import ./tag.sh
 
 bobshell_dev_run_start_listener() {
 	bobshell_dev_version
