@@ -8,7 +8,7 @@ shelduck import ../assert.sh
 
 
 
-test_not_a_git_repo() {
+test_no_repo() {
 	cd "$(mktemp -d)"
 	bobshell_git_tags
 	assert_error bobshell_result_check
