@@ -4,18 +4,12 @@ shelduck import require.sh
 shelduck import ./event/fire.sh
 shelduck import notrace.sh
 
-
-bobshell_die() {
-  # https://github.com/biox/pa/blob/main/pa
-  printf '%s: %s\n' "${bobshell_app_name:-$(basename "$0")}" "${*:-error}" >&2
-  exit 1
-}
+shelduck import ./base/die.sh
+shelduck import ./base/has_cmd.sh
+shelduck import ./base/isset.sh
 
 
-# use isset OPTVARNAME
-bobshell_isset() {
-	eval "test \"\${$1+defined}\" = defined"
-}
+
 
 #
 bobshell_isset_1() {
@@ -31,7 +25,7 @@ bobshell_isset_3() {
 }
 
 bobshell_command_available() {
-	command -v "$1" > /dev/null
+	bobshell_has_cmd "$@"
 }
 
 # fun: bobshell_putvar VARNAME NEWVARVALUE
