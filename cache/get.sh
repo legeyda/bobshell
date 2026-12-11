@@ -2,6 +2,7 @@
 
 
 shelduck import ../base.sh
+shelduck import ../misc/shiftexec.sh
 shelduck import ../result/set.sh
 shelduck import ../result/check.sh
 shelduck import ../map/get.sh
@@ -13,12 +14,6 @@ shelduck import ../cli/setup.sh
 
 bobshell_cli_setup bobshell_cache_get_cli --param --var=_bobshell_cache_get__ttl --default-value=none  t ttl
 
-# fun: bobshell_shift_exec SHIFTNUM IGNORED ... COMMAND [ARGS...]
-bobshell_shift_exec() {
-	shift "$1"
-	shift
-	"$@"
-}
 
 # fun: bobshell_cache_get KEY LOADERCMD [ARGS ...]
 bobshell_cache_get() {
@@ -39,7 +34,7 @@ bobshell_cache_get() {
 	fi
 
 	set "$_bobshell_cache_get__key" "$_bobshell_cache_get__ttl" "$@" # save local state before recursive call
-	bobshell_shift_exec 2 "$@"
+	bobshell_shiftexec 2 "$@"
 	bobshell_result_read _bobshell_cache_get__value
 	_bobshell_cache_get__key="$1"
 	_bobshell_cache_get__ttl="$2"
