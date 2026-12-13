@@ -1,12 +1,6 @@
 
 
-shelduck import ../base.sh
-shelduck import ../string.sh
 shelduck import ../result/set.sh
-shelduck import ../result/check.sh
-shelduck import ../result/add.sh
-shelduck import ../var/set.sh
-shelduck import ../var/increment.sh
 
 
 # fun: bobshell_str_split_v3 STR SEPARATOR
