@@ -62,7 +62,9 @@ test_git_branch_show_current() {
 
 
 
-test_dev_version() {
+test_no_repo() {
+
+	#
 	cd "$(mktemp -d)"
 	bobshell_dev_version
 	assert_error bobshell_result_check
@@ -71,76 +73,134 @@ test_dev_version() {
 	assert_error bobshell_result_check
 
 
-	# snapshot without --allow-snapshot
+}
+
+test_snapshot() {
 	prepare_repo
+
 	bobshell_dev_version
 	assert_error bobshell_result_check
 
+	bobshell_dev_version --allow-dirty
+	assert_error bobshell_result_check
 
-	# shapshot with --allow-snapshot
+	bobshell_dev_version --allow-prerelease
+	assert_error bobshell_result_check
+
 	bobshell_dev_version --allow-snapshot
 	assert_result_equals true main-SNAPSHOT
+}
 
-	# local changes without --allow-dirty
+test_dirty_snapshot() {
+	prepare_repo
+
 	touch newfile
-	bobshell_dev_version --allow-snapshot
-	assert_error bobshell_result_check # dirty repo without --allow-dirty
 
-	# local changes with --allow-dirty
+	bobshell_dev_version
+	assert_error bobshell_result_check
+
+	bobshell_dev_version --allow-snapshot
+	assert_error bobshell_result_check
+
+	bobshell_dev_version --allow-prerelease
+	assert_error bobshell_result_check
+
+	bobshell_dev_version --allow-dirty
+	assert_error bobshell_result_check
+
+	bobshell_dev_version --allow-snapshot --allow-prerelease
+	assert_error bobshell_result_check
+
+	bobshell_dev_version --allow-prerelease --allow-dirty
+	assert_error bobshell_result_check
+
 	bobshell_dev_version --allow-snapshot --allow-dirty
 	assert_result_equals true main-SNAPSHOT+dirty.95f461ae
 
-	# from release branch without --allow-snapshot
-	git add .
-	git commit --message=newfile
-	git checkout -b release/XYZ
+}
+
+test_prerelease() {
+	prepare_repo
+	git tag vxyz-rc
+
 	bobshell_dev_version
 	assert_error bobshell_result_check
 
-	# from release branch with --allow-snapshot
-	bobshell_dev_version --allow-snapshot
-	assert_result_equals true XYZ-SNAPSHOT
-
-	# release tag
-	git tag vxyz
-	bobshell_dev_version
-	assert_result_equals true xyz
-
-	# release tag with local changes without --allow-dirty
-	touch onemorefile
 	bobshell_dev_version --allow-snapshot
 	assert_error bobshell_result_check
 
-	# ... and with --allow-dirty
 	bobshell_dev_version --allow-dirty
-	assert_result_equals true xyz+dirty.bfd02412
+	assert_error bobshell_result_check
 
-	# tag but not v*-tag
-	git add .
-	git commit --message=onemorefile
+	bobshell_dev_version --allow-snapshot --allow-dirty
+	assert_error bobshell_result_check
+
+	bobshell_dev_version --allow-prerelease
+	assert_result_equals true xyz-rc
+}
+
+test_duplicate() {
+	prepare_repo
+
+	git tag v1
+	bobshell_dev_version
+	assert_result_equals true 1
+
 	git tag noversiontag
-	bobshell_dev_version --allow-dirty
-	assert_error bobshell_result_check
-
-
-	#
-	git tag vabc
 	bobshell_dev_version
-	assert_result_equals true abc
+	assert_result_equals true 1
 
-	#
-	git tag vdef
+	git tag v2
 	bobshell_dev_version
+	assert_result_equals false 'duplicate tags'
+
+	bobshell_dev_version --allow-prerelease
 	assert_result_equals false 'duplicate tags'
 
 	bobshell_dev_version --allow-snapshot
 	assert_result_equals false 'duplicate tags'
-
-
-
 
 }
 
+test_prerelease() {
+	prepare_repo
+	git tag vxyz-rc
+
+	bobshell_dev_version
+	assert_error bobshell_result_check
+
+	bobshell_dev_version --allow-snapshot
+	assert_error bobshell_result_check
+
+	bobshell_dev_version --allow-dirty
+	assert_error bobshell_result_check
+
+	bobshell_dev_version --allow-snapshot --allow-dirty
+	assert_error bobshell_result_check
+
+	bobshell_dev_version --allow-prerelease
+	assert_result_equals true xyz-rc
+}
+
+test_release() {
+	prepare_repo
+
+	git tag vxyz
+	bobshell_dev_version
+	assert_result_equals true xyz
+}
+
+test_dirty_release() {
+	prepare_repo
+	git tag vxyz
+
+	touch newfile
+	bobshell_dev_version
+	assert_error bobshell_result_check
+
+	bobshell_dev_version --allow-dirty
+	assert_result_equals true xyz+dirty.95f461ae
+}
 
 
 prepare_repo() {
