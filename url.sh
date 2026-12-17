@@ -21,7 +21,12 @@ bobshell_fetch_url() {
 
 # fun: bobshell_base_url http://domain/dir/file # prints http://domain/dir/
 bobshell_base_url() {
-	printf %s/ "${1%/*}"
+	_bobshell_base_url="${1%/*}"
+	if [ "$_bobshell_base_url" = "$1" ]; then
+		_bobshell_base_url=.
+	fi
+	printf %s "$_bobshell_base_url"
+	unset _bobshell_base_url
 }
 
 
@@ -42,7 +47,7 @@ bobshell_resolve_url() {
 		printf %s "$1"
 	else
 		if bobshell_isset_2 "$@"; then
-			bobshell_resolve_url_base="$2"	
+			bobshell_resolve_url_base="$2"
 			while bobshell_remove_suffix "$bobshell_resolve_url_base" / bobshell_resolve_url_base; do
 				true
 			done
