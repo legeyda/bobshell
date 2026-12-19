@@ -1,12 +1,12 @@
 
 shelduck import ../base/isset.sh
 shelduck import ../str/upper.sh
-shelduck import ../experimental/user/id.sh
-shelduck import ../experimental/user/name.sh
+shelduck import ../misc/user/id.sh
+shelduck import ../misc/user/name.sh
 
 
 # fun: shelduck_init_cache appname [ APPVARNAME ]
-bobshell_app_cache() {
+bobshell_app_cache_home() {
 	if [ $# -lt 2 ]; then
 		bobshell_str_upper "$1"
 		bobshell_result_assert
@@ -86,11 +86,11 @@ bobshell_app_cache() {
 			fi
 		else
 			bobshell_user_id
-			if bobshell_result_check _bobshell_app_cache__uid; then
+			if bobshell_result_check _bobshell_app_cache_home__uid; then
 				mkdir -p "$_bobshell_app_cache_home"
 				chmod 700 "$_bobshell_app_cache_home"
-				chown "$_bobshell_app_cache__uid" "$_bobshell_app_cache_home"
-				unset _bobshell_app_cache__uid
+				chown "$_bobshell_app_cache_home__uid" "$_bobshell_app_cache_home"
+				unset _bobshell_app_cache_home__uid
 				break
 			fi
 		fi
