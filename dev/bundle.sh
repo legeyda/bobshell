@@ -1,5 +1,5 @@
 
-shelduck transform replace ▬ bobshell_bundle
+shelduck transform replace ▬ bobshell_dev_bundle
 
 
 # fun: ▬ heads/main tags/v0.1.0

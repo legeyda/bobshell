@@ -77,7 +77,7 @@ run_test() {
 
 
 do_build() {
-	bobshell_bundle \
+	bobshell_dev_bundle \
 		--name=bobshell \
 		--url=https://raw.githubusercontent.com/legeyda/bobshell/refs/heads/main/ \
 		--url=https://raw.githubusercontent.com/legeyda/bobshell/refs/tags/v0.1.0/ \
