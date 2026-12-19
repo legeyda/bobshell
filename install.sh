@@ -7,7 +7,7 @@ shelduck import resource/copy.sh
 # env: BOBSHELL_INSTALL_NAME
 bobshell_install_init() {
 	# https://www.gnu.org/prep/standards/html_node/Directory-Variables.html#Directory-Variables
-	
+
 	if [ -z "$BOBSHELL_INSTALL_NAME" ] && [ -n "$BOBSHELL_APP_NAME" ]; then
 		BOBSHELL_INSTALL_NAME="$BOBSHELL_APP_NAME"
 	fi
@@ -63,7 +63,7 @@ bobshell_install_init() {
 		BOBSHELL_INSTALL_PROFILE="$BOBSHELL_INSTALL_USER_PROFILE"
 	fi
 
-		
+
 	: "${BOBSHELL_INSTALL_SYSTEMCTL:=systemctl}"
 }
 
@@ -79,7 +79,7 @@ bobshell_install_service() {
 	mkdir -p "$bobshell_install_service_dir"
 	bobshell_resource_copy "$1" "file:$bobshell_install_service_dir/$2"
 
-	
+
 	if [ 0 = "$(id -u)" ]; then
 		bobshell_install_service_arg=
 	else
@@ -98,7 +98,7 @@ bobshell_install_service() {
 
 # fun: bobshell_install_put SRC DIR DESTNAME MODE
 bobshell_install_put() {
-	mkdir -p "$BOBSHELL_INSTALL_DESTDIR$2"
+	mkdir -p "$(dirname "$BOBSHELL_INSTALL_DESTDIR$2/$3")"
 	bobshell_resource_copy "$1" "file:$BOBSHELL_INSTALL_DESTDIR$2/$3"
 	chmod "$4" "$BOBSHELL_INSTALL_DESTDIR$2/$3"
 }
@@ -217,5 +217,3 @@ bobshell_install_get_localstate() {
 bobshell_install_get_cache() {
 	bobshell_install_get bobshell_install_find_cache "$1" "$2"
 }
-
-
