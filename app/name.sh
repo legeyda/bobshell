@@ -1,8 +1,10 @@
 
-
+shelduck import ./cache.sh
+shelduck import ../result/check.sh
 
 bobshell_app_name() {
 	bobshell_app_name="$1"
-	#bobshell_cache_home="${XDG_CACHE_HOME:-$HOME/.cache}"
-	#bobshell_cache_dir="$bobshell_cache_home/$bobshell_app_name"
+
+	bobshell_app_cache "$bobshell_app_name"
+	bobshell_result_check bobshell_app_cache || true
 }
