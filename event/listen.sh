@@ -50,7 +50,7 @@ fi
 	unset _bobshell_event_listen__listener
 
 	# shellcheck disable=SC2016
-	bobshell_defun "$_bobshell_event_listen__name" "bobshell_event_compile $_bobshell_event_listen__name
+	bobshell_defun bobshell_event_listener_"$_bobshell_event_listen__name" "bobshell_event_compile $_bobshell_event_listen__name
 $_bobshell_event_listen__name \"\$@\""
 	unset _bobshell_event_listen__name
 
