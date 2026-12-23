@@ -4,7 +4,7 @@ shelduck import ../string.sh
 shelduck import ../misc/defun.sh
 
 bobshell_event_compile() {
-	_bobshell_event_compile__name="$1"
+	_bobshell_event_compile__name=bobshell_event_listener_"$1"
 	shift
 	_bobshell_event_compile__code=$(bobshell_getvar "$_bobshell_event_compile__name" '')
 	if bobshell_isset "${_bobshell_event_compile__name}_template"; then

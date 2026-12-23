@@ -11,7 +11,7 @@ shelduck import ../var/append.sh
 
 
 bobshell_event_listen() {
-	_bobshell_event_listen__name="$1"
+	_bobshell_event_listen__name=bobshell_event_listener_"$1"
 	shift
 
 	if [ eval = "${1:-}" ]; then
