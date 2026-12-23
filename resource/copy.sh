@@ -9,6 +9,7 @@ shelduck import ../url.sh
 shelduck import ../event/listen.sh
 shelduck import ../event/fire.sh
 shelduck import ../result/check.sh
+shelduck import ../misc/log.sh
 
 # fun: bobshell_resource_copy SOURCE DESTINATION
 bobshell_resource_copy() {
@@ -124,13 +125,28 @@ bobshell_resource_copy_url_to_stdin()     { bobshell_resource_copy_to_stdin; }
 bobshell_resource_copy_url_to_stdout()    { bobshell_resource_copy_url_to_file "$1" -; }
 bobshell_resource_copy_url_to_file()      {
 	bobshell_resource_copy_url_tool
+	if bobshell_resource_copy_url_to_file_once "$@"; then
+		return
+	fi
+	bobshell_log_warn "error downloading url, retry"
+	sleep "${BOBSHELL_DOWNLOAD_RETRY_TIMEOUT:-5}"
+
+	if bobshell_resource_copy_url_to_file_once "$@"; then
+		return
+	fi
+
+	bobshell_die "error downloading url $2"
+}
+bobshell_resource_copy_url_to_url()       { bobshell_resource_copy_to_url; }
+
+
+bobshell_resource_copy_url_to_file_once() {
 	case "$_bobshell_resource_copy_url_tool" in
 		(curl) curl --fail --silent --show-error --location --output "$2" "$1" ;;
 		(wget) wget --no-verbose --output-document --output-document="$2" "$1" ;;
 		(*)    bobshell_die "_bobshell_resource_copy_url_tool: unexpected value: $_bobshell_resource_copy_url_tool"
 	esac
 }
-bobshell_resource_copy_url_to_url()       { bobshell_resource_copy_to_url; }
 
 
 

@@ -11,7 +11,7 @@ test_resource_copy() {
 	#     assert_error bobshell_resource_copy $type:a val:
 	#     assert_error bobshell_resource_copy stdout: $type:a
 	#   done
-		
+
 	printf hello > a.txt
 	bobshell_resource_copy file:a.txt file:b.txt
 	assert_equals hello "$(cat b.txt)"
@@ -44,12 +44,12 @@ test_resource_copy() {
 	assert_equals xxx "$(cat d.txt)"
 
 	assert_equals xxx "$(bobshell_resource_copy val:xxx stdout:)"
-	
+
 	bobshell_resource_copy val:xxx var:FROM_VAL
 	assert_equals xxx "$FROM_VAL"
 }
 
 test_copy_url() {
 	bobshell_resource_copy https://github.com/legeyda/shelduck/releases/latest/download/install.sh var:x
-	assert_ok bobshell_starts_with "$x" '#!/bin/sh'
+	assert_ok bobshell_str_match "$x" '*install_shelduck "$@"*'
 }
