@@ -5,7 +5,7 @@ shelduck import ./compile.sh
 shelduck import ../misc/defun.sh
 
 bobshell_event_fire() {
-	if ! bobshell_command_available "$1"; then
+	if ! bobshell_command_available bobshell_event_listener_"$1"; then
 		bobshell_event_compile "$1"
 	fi
 
