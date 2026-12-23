@@ -35,7 +35,7 @@ bobshell_eval_output() {
 }
 
 
-# txt: read -sr 
+# txt: read -sr
 bobshell_read_secret() {
 	# https://github.com/biox/pa/blob/main/pa
 	[ -t 0 ] && stty -echo
@@ -105,13 +105,17 @@ bobshell_is_not_root() {
 }
 
 # fun: shelduck_eval_with_args SCRIPT [ARGS...]
-# todo 
-shelduck_eval_with_args() { 
+# todo
+shelduck_eval_with_args() {
 	shelduck_eval_with_args_script="$1"
 	shift
 	eval "$shelduck_eval_with_args_script"
 }
 
+# fun: execx eval 'hello' 1 2 3
+bobshell_eval() {
+	"$@"
+}
 
 bobshell_uid() {
 	id -u
@@ -138,7 +142,7 @@ bobshell_get_file_mtime() {
 	#LC_TIME=en_US.UTF-8 ls -ld ./pom.xml | sed -n 's/^.* \(\(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec\) \+[0-9]\+ \+\).*$/\1/p'
 
 	LC_TIME=en_US.UTF-8 ls -ld ./pom.xml | sed -n 's/^.* \(\(Jan\|Feb\|Mar\|Apr\|May\|Jun\|Jul\|Aug\|Sep\|Oct\|Nov\|Dec\) \+[1-9]\+ \+[0-9]\+\:[0-9]\+\).*$/\1/p'
-	# 
+	#
 
 	bobshell_get_file_mtime_dirname=$(dirname "$1")
 	bobshell_get_file_mtime_basename=$(basename "$1")
@@ -146,8 +150,7 @@ bobshell_get_file_mtime() {
 	unset bobshell_get_file_mtime_dirname bobshell_get_file_mtime_basename
 }
 
-# bobshell_line_in_file: 
+# bobshell_line_in_file:
 bobshell_line_in_file() {
 	true
 }
-

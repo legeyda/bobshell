@@ -53,7 +53,7 @@ _test_3() {
 
 
 func() {
-	shelduck include --transform=clifford - "$@" <<\EOF
+	shelduck include --transform=bobshell_clifford - "$@" <<\EOF
 	init
 	handler unset xxx
 

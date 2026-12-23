@@ -60,7 +60,7 @@ bobshell_event_listen shelduck_fetch_event '"'"'%s_shelduck_fetch_event_listener
 }
 
 ▬_cli() {
-	shelduck include --transform=clifford - "$@" <<\EOF
+	shelduck include --transform=bobshell_clifford - "$@" <<\EOF
 init
 handler _▬_cli__urls=
 handler _▬_cli__ignores=
