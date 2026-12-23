@@ -14,7 +14,7 @@ shelduck import ../misc/log.sh
 # fun: bobshell_resource_copy SOURCE DESTINATION
 bobshell_resource_copy() {
 	bobshell_result_set false
-	bobshell_event_fire bobshell_resource_copy_event "$@" # can recursively call bobshell_resource_copy
+	bobshell_event_fire bobshell_resource_copy "$@" # can recursively call bobshell_resource_copy
 	if bobshell_result_check; then
 		return
 	fi
