@@ -2,6 +2,7 @@
 shelduck import string.sh
 shelduck import util.sh
 shelduck import resource/copy.sh
+shelduck import ./misc/ensure_file_dir.sh
 
 
 # env: BOBSHELL_INSTALL_NAME
@@ -98,7 +99,7 @@ bobshell_install_service() {
 
 # fun: bobshell_install_put SRC DIR DESTNAME MODE
 bobshell_install_put() {
-	mkdir -p "$(dirname "$BOBSHELL_INSTALL_DESTDIR$2/$3")"
+	bobshell_ensure_file_dir "$BOBSHELL_INSTALL_DESTDIR$2/$3"
 	bobshell_resource_copy "$1" "file:$BOBSHELL_INSTALL_DESTDIR$2/$3"
 	chmod "$4" "$BOBSHELL_INSTALL_DESTDIR$2/$3"
 }
