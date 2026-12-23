@@ -42,7 +42,7 @@ fi
 '
 		fi
 
-		bobshell_var_set "$_bobshell_event_listen__name" "$_bobshell_event_listen__script"
+		bobshell_var_set bobshell_event_listener_"$_bobshell_event_listen__name" "$_bobshell_event_listen__script"
 		unset _bobshell_event_listen__script
 	elif bobshell_command_available bobshell_event_listener_"$_bobshell_event_listen__name"; then
 		return
