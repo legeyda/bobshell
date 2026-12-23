@@ -5,11 +5,11 @@ shelduck import ../run.sh
 shelduck import ./version.sh
 
 bobshell_dev_run_start_listener() {
-	bobshell_dev_version
+	bobshell_dev_version --allow-prerelease
 	if bobshell_result_check bobshell_dev_release_version; then
 		bobshell_dev_version="$bobshell_dev_release_version"
 	else
-		bobshell_dev_version --allow-snapshot --allow-dirty
+		bobshell_dev_version --allow-prerelease --allow-snapshot --allow-dirty
 		bobshell_result_assert bobshell_dev_version
 	fi
 }
