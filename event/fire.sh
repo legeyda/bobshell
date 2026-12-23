@@ -11,7 +11,7 @@ bobshell_event_fire() {
 	unset _bobshell_event_fire
 
 	if ! bobshell_command_available "$1"; then
-		bobshell_event_compile "$1"_event
+		bobshell_event_compile "$1"
 	fi
 
 	"$@"
