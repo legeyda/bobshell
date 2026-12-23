@@ -19,7 +19,7 @@ bobshell_event_listen() {
 	fi
 
 
-	if [ "$*" ]; then
+	if [ -n "$*" ]; then
 		bobshell_var_get "$_bobshell_event_listen__name"
 		if ! bobshell_result_check _bobshell_event_listen__script; then
 			_bobshell_event_listen__script=
