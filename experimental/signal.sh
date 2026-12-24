@@ -1,60 +1,65 @@
 
 
 
-shelduck import ./log.sh
+shelduck import ../misc/log.sh
 shelduck import ../event/listen.sh
 
 
 
 bobshell_signal_init() {
 	_bobshell_signal_list=
-	bobshell_signal_def ABRT   abrt    6 dump   # Process abort signal
-	bobshell_signal_def ALRM   alrm   14 term   # Alarm clock
-	bobshell_signal_def BUS    bus    '' dump   # Access to an undefined portion of a memory object
-	bobshell_signal_def CHLD   chld   '' ignore # Child process terminated, stopped, or continued
-	bobshell_signal_def CONT   cont   '' cont   # Continue executing, if stopped
-	bobshell_signal_def FPE    fpe     8 dump   # Erroneous arithmetic operation
-	bobshell_signal_def HUP    hup     1 term   # Hangup
-	bobshell_signal_def ILL    ill     4 dump   # Illegal instruction
-	bobshell_signal_def INT    int     2 term   # Terminal interrupt signal
-	bobshell_signal_def KILL   kill    9 term   # Kill (cannot be caught or ignored)
-	bobshell_signal_def PIPE   pipe   13 term   # Write on a pipe with no one to read it
-	bobshell_signal_def QUIT   quit    3 dump   # Terminal quit signal
-	bobshell_signal_def SEGV   segv   11 dump   # Invalid memory reference
-	bobshell_signal_def STOP   stop   '' stop   # Stop executing (cannot be caught or ignored)
-	bobshell_signal_def SYS    sys    '' dump   # Bad system call
-	bobshell_signal_def TERM   term   15 term   # Termination signal
-	bobshell_signal_def TRAP   trap    5 dump   # Trace/breakpoint trap
-	bobshell_signal_def TSTP   tstp   '' stop   # Terminal stop signal
-	bobshell_signal_def TTIN   ttin   '' stop   # Background process attempting read
-	bobshell_signal_def TTOU   ttou   '' stop   # Background process attempting write
-	bobshell_signal_def USR1   usr1   '' term   # User-defined signal 1
-	bobshell_signal_def USR2   usr2   '' term   # User-defined signal 2
-	bobshell_signal_def URG    urg    '' ignore # Out-of-band data is available at a socket
-	bobshell_signal_def VTALRM vtalrm '' term   # Virtual timer expired
-	bobshell_signal_def XCPU   xcpu   '' dump   # CPU time limit exceeded
-	bobshell_signal_def XFSZ   xfsz   '' dump   # File size limit exceeded
-	bobshell_signal_def WINCH  winch  '' ignore # Terminal window size changed
-}
-
-
+shelduck include --transform=script - "$@" <<\INCLUDE_EOF
 
 # fun: bobshell_signal_def SYMBOLIC_NAME_UPPER SYMBOLIC_NAME_LOWER INTEGER_CODE DEFAULT_ACTION [ DESCRIPTION ]
 bobshell_signal_def() {
-	_bobshell_signal_list="${_bobshell_signal_list:-} $1 "
+	cat <<CAT_EOF
+_bobshell_signal_list="\${_bobshell_signal_list:-} $1"
 
-	eval 'bobshell_signal_default_'"$2"'() {
-	bobshell_signal_action_'"$4"' '"$1"' '"${3:-0}"'
-}'
 
-	eval 'bobshell_signal_trap_'"$2"'() {
-	bobshell_signal_default_'"$2"' "$@"
-}'
-
-	trap 'bobshell_signal_trap_'"$2"' '"$1"' '"${3:-}" "$1"
+bobshell_signal_default_$2() {
+	bobshell_signal_action_$4 $1 ${3:-0}
 }
 
+bobshell_signal_trap_$2() {
+	bobshell_signal_default_$2 "\$@"
+}
 
+trap 'bobshell_signal_trap_$2 $1 ${3:-}' $1
+
+CAT_EOF
+}
+
+bobshell_signal_def ABRT   abrt    6 dump   # Process abort signal
+bobshell_signal_def ALRM   alrm   14 term   # Alarm clock
+bobshell_signal_def BUS    bus    '' dump   # Access to an undefined portion of a memory object
+bobshell_signal_def CHLD   chld   '' ignore # Child process terminated, stopped, or continued
+bobshell_signal_def CONT   cont   '' cont   # Continue executing, if stopped
+bobshell_signal_def FPE    fpe     8 dump   # Erroneous arithmetic operation
+bobshell_signal_def HUP    hup     1 term   # Hangup
+bobshell_signal_def ILL    ill     4 dump   # Illegal instruction
+bobshell_signal_def INT    int     2 term   # Terminal interrupt signal
+bobshell_signal_def KILL   kill    9 term   # Kill (cannot be caught or ignored)
+bobshell_signal_def PIPE   pipe   13 term   # Write on a pipe with no one to read it
+bobshell_signal_def QUIT   quit    3 dump   # Terminal quit signal
+bobshell_signal_def SEGV   segv   11 dump   # Invalid memory reference
+bobshell_signal_def STOP   stop   '' stop   # Stop executing (cannot be caught or ignored)
+bobshell_signal_def SYS    sys    '' dump   # Bad system call
+bobshell_signal_def TERM   term   15 term   # Termination signal
+bobshell_signal_def TRAP   trap    5 dump   # Trace/breakpoint trap
+bobshell_signal_def TSTP   tstp   '' stop   # Terminal stop signal
+bobshell_signal_def TTIN   ttin   '' stop   # Background process attempting read
+bobshell_signal_def TTOU   ttou   '' stop   # Background process attempting write
+bobshell_signal_def USR1   usr1   '' term   # User-defined signal 1
+bobshell_signal_def USR2   usr2   '' term   # User-defined signal 2
+bobshell_signal_def URG    urg    '' ignore # Out-of-band data is available at a socket
+bobshell_signal_def VTALRM vtalrm '' term   # Virtual timer expired
+bobshell_signal_def XCPU   xcpu   '' dump   # CPU time limit exceeded
+bobshell_signal_def XFSZ   xfsz   '' dump   # File size limit exceeded
+bobshell_signal_def WINCH  winch  '' ignore # Terminal window size changed
+
+INCLUDE_EOF
+
+}
 
 
 
