@@ -9,13 +9,13 @@ shelduck import ../locator/is_stdout.sh
 shelduck import ../locator/is_var.sh
 shelduck import ../locator/is_file.sh
 shelduck import ../event/listen.sh
+shelduck import ../misc/signal.sh
 
 
-bobshell_event_listen bobshell_error_exit_event bobshell_redirect_output_exit_event_listener
-bobshell_redirect_output_exit_event_listener() {
-	if bobshell_isset bobshell_redirect_output_dd_pid; then
-		echo 'exit event: kill dd' >&2
-		kill "$bobshell_redirect_output_dd_pid"
+bobshell_event_listen bobshell_error_exit bobshell_redirect_output_exit_listener
+bobshell_redirect_output_exit_listener() {
+	if bobshell_isset _bobshell_redirect_output__temp; then
+		rm -f "$_bobshell_redirect_output__temp"
 	fi
 }
 
