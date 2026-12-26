@@ -57,6 +57,8 @@ bobshell_signal_def XCPU   xcpu   0 dump   # CPU time limit exceeded
 bobshell_signal_def XFSZ   xfsz   0 dump   # File size limit exceeded
 bobshell_signal_def WINCH  winch  0 ignore # Terminal window size changed
 
+unset -f bobshell_signal_def
+
 INCLUDE_EOF
 
 	trap 'bobshell_signal_exit $?' EXIT
@@ -92,9 +94,6 @@ bobshell_signal_exit() {
 	exit "$1"
 }
 
-bobshell_signal_exit_trap() {
-	true
-}
 
 # bobshell_signal_action_dump  SYMBOLIC_NAME INTEGER_CODE
 bobshell_signal_action_dump() {
