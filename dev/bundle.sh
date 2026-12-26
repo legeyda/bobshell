@@ -32,9 +32,9 @@ shelduck transform replace ▬ bobshell_dev_bundle
 	#
 	_▬__buffer=
 	▬_printf '
-bobshell_event_listen shelduck_fetch '"'"'%s_shelduck_fetch_event_listener "$@"'"'"'
+bobshell_event_listen shelduck_fetch '"'"'%s_shelduck_fetch_listener "$@"'"'"'
 
-%s_shelduck_fetch_event_listener() {
+%s_shelduck_fetch_listener() {
 	case "$1" in' "$▬_cli__name" "$▬_cli__name"
 	while [ $# -gt 0 ]; do
 		▬_printf '
@@ -151,9 +151,9 @@ EOF
 			▬_printf '
 		('"'"'%s'"'"')
 			bobshell_result_set true '"''"'
-			bobshell_result_2=$(cat<<\EOF_bobshell_shelduck_fetch_event_listener_fefdfaef_3a7a_4369_bb51_bacc44b33ee3
+			bobshell_result_2=$(cat<<\EOF_bobshell_shelduck_fetch_listener_fefdfaef_3a7a_4369_bb51_bacc44b33ee3
 %s
-EOF''_bobshell_shelduck_fetch_event_listener_fefdfaef_3a7a_4369_bb51_bacc44b33ee3
+EOF''_bobshell_shelduck_fetch_listener_fefdfaef_3a7a_4369_bb51_bacc44b33ee3
 )
 			bobshell_event_stop
 			return' "$_▬_dir__item" "$_▬_dir__content"
