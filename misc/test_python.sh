@@ -27,7 +27,7 @@ set -eux
 apt-get --yes update > /dev/null
 apt-get --yes install curl > /dev/null
 $_test_python__import
-bobshell_python -c 'print(\"hello\")'
+bobshell_python python -c 'print(\"hello\")'
 "
 #
 
@@ -36,7 +36,7 @@ bobshell_python -c 'print(\"hello\")'
 
 local_debug_python() {
 	unset x
-	bobshell_redirect_output var:x bobshell_python -c 'print("hello")'
+	bobshell_redirect_output var:x bobshell_python python -c 'print("hello")'
 	assert_contains "$x" hello
 }
 
@@ -45,6 +45,6 @@ test_python() {
 	#rm -rf "$XDG_CACHE_HOME"
 	mkdir -p "$XDG_CACHE_HOME"
 	unset x
-	bobshell_redirect_output var:x bobshell_python -c 'print("hello")'
+	bobshell_redirect_output var:x bobshell_python python -c 'print("hello")'
 	assert_contains "$x" hello
 }
