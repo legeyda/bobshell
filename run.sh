@@ -16,10 +16,9 @@ main() {
 		run_usage >&2
 		bobshell_die
 	fi
-	
+
 	bobshell_event_fire bobshell_run_start_event
 	bobshell_handle_subcommand "$@"
-	bobshell_event_fire bobshell_run_start_event
 	if bobshell_result_isset; then
 		if [ false = "$bobshell_result_1" ]; then
 			bobshell_result_assert
@@ -51,7 +50,7 @@ bobshell_handle_subcommand() {
 }
 
 run_usage() {
-	run_usage_script_path=$(basename "${shelduck_run_script_path:-$0}")	
+	run_usage_script_path=$(basename "${shelduck_run_script_path:-$0}")
 	printf '%s: %s\n' "$run_usage_script_path" "Usage: $run_usage_script_path SUBCOMMAND"
 }
 
