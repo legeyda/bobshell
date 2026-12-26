@@ -77,6 +77,11 @@ run_test() {
 
 
 do_build() {
+	do_build_bundle
+	#do_build_installer
+}
+
+do_build_bundle() {
 	bobshell_dev_bundle \
 		--name=bobshell \
 		--url=https://raw.githubusercontent.com/legeyda/bobshell/refs/heads/main/ \
@@ -89,6 +94,40 @@ do_build() {
 	printf %s "$bobshell_result_2" > "$BOBSHELL_BUILD_ROOT/bobshell.sh"
 	bobshell_dev_artifacts="$BOBSHELL_BUILD_ROOT/bobshell.sh"
 }
+
+do_build_installer() {
+
+	bobshell_app_data_home shelduck
+	bobshell_result_assert _shelduck_data_dir
+
+	mkdir -p "$_shelduck_data_dir"/plugins
+	cp "$SHELDUCK_BUILD_ROOT"/shelduck.sh "$_shelduck_data_dir"
+	cp "$SHELDUCK_BUILD_ROOT"/shelduck_bundl.sh "$_shelduck_data_dir"/plugins
+
+
+	{
+		do_build_var bobshell_bundle_value "$(cat "$BOBSHELL_BUILD_ROOT/bobshell.sh")"
+
+
+	}
+
+	unset _shelduck_data_dir
+
+
+}
+
+
+do_build_var() {
+	printf '
+
+%s=$(cat<<\BOBSHELL_INSTALL_EOF_D114C125_3E24_432C_91D7_5AD6DC66E8CA
+%s
+BOBSHELL_INSTALL_EOF_D114C125_3E24_432C_91D7_5AD6DC66E8CA
+)
+
+' "$1" "$2"
+}
+
 
 
 run_install() {
