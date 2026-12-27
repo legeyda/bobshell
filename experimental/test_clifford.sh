@@ -100,6 +100,7 @@ test_5() {
 
 	unset f p
 	clifford_parse
+	assert_equals 0 "$_clifford__shift"
 	assert_equals false "$f"
 	assert_unset p
 
@@ -108,17 +109,19 @@ test_5() {
 
 	unset f p
 	clifford_parse -fp=hello
+	assert_equals 1 "$_clifford__shift"
 	assert_equals true "$f"
 	assert_equals hello "$p"
 
 	unset f p
 	clifford_parse -fphello
 	assert_equals true "$f"
+	assert_equals 1 "$_clifford__shift"
 	assert_equals hello "$p"
-
 
 	unset f p
 	clifford_parse -fp hello
+	assert_equals 2 "$_clifford__shift"
 	assert_equals true "$f"
 	assert_equals hello "$p"
 

@@ -464,6 +464,7 @@ clf_parser() {
 			(-?*)
 				_clf_param__stack="${1#?}"
 				shift
+				_clf__shift=$(( _clf__shift + 1 ))
 				while [ -n "$_clf_param__stack" ]; do
 					case "$_clf_param__stack" in
 '"$_clf__script_parse_2"'
