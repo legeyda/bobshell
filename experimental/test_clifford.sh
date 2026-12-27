@@ -88,3 +88,39 @@ test_4() {
 
 
 }
+
+test_5() {
+
+	clifford_scope test_5
+	clifford_flag f flag
+		clifford_var f
+	clifford_param p param
+		clifford_var p
+
+
+	unset f p
+	clifford_parse
+	assert_equals false "$f"
+	assert_unset p
+
+	unset f p
+	assert_die clifford_parse -fp
+
+	unset f p
+	clifford_parse -fp=hello
+	assert_equals true "$f"
+	assert_equals hello "$p"
+
+	unset f p
+	clifford_parse -fphello
+	assert_equals true "$f"
+	assert_equals hello "$p"
+
+
+	unset f p
+	clifford_parse -fp hello
+	assert_equals true "$f"
+	assert_equals hello "$p"
+
+
+}

@@ -285,6 +285,30 @@ clf_block_param_end() {
 				list1="$list1${list1:+|}"'-'"$name"
 				list2="$list2${list2:+|}"'-'"$name"'=*'
 				_clf__script_parse_2="$_clf__script_parse_2"'
+
+						('"$name"'=*)
+							set -- "${_clf_param__stack#?=}" "$@"
+							# handler start
+							'"$_clf__handler"'
+							# handler end
+							shift
+							break
+							;;
+
+						('"$name"')
+							if [ $# -lt 1 ]; then
+								clf_error "'"$name"': argument expected"
+								return
+							fi
+							# handler start
+							'"$_clf__handler"'
+							# handler end
+							shift
+							_clf__shift=$(( _clf__shift + 1 ))
+							break
+							;;
+
+
 						('"$name"'*)
 							set -- "${_clf_param__stack#?}" "$@"
 							# handler start
@@ -293,6 +317,7 @@ clf_block_param_end() {
 							shift
 							break
 							;;
+
 '
 				;;
 
